@@ -4,6 +4,10 @@ name: py-wf-publish-pvt-build_release_notify_after_merge-def
 on:
   workflow_call:
     inputs:
+      python_version:
+        description: "Python minor version for this workflow."
+        type: string
+        default: "3.13"
       tag_name:
         description: "Optional explicit tag name. If omitted, workflow derives v{version} from pyproject.toml"
         required: false
@@ -25,6 +29,7 @@ jobs:
     uses: BrightEdgeeServices/devops-automation/.github/workflows/py-pc-build-pvt-def.yaml@master
     with:
       tag_name: ${{ inputs.tag_name }}
+      python_version: ${{ inputs.python_version }}
     secrets:
       GH_REPO_ACCESS_BEE_MASTER: ${{secrets.GH_REPO_ACCESS_BEE_MASTER }}
       GH_REPO_ACCESS_RTE_MASTER: ${{secrets.GH_REPO_ACCESS_RTE_MASTER }}

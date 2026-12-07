@@ -5,6 +5,10 @@ name: py-pc-build-pvt-def
 on:
   workflow_call:
     inputs:
+      python_version:
+        description: "Python minor version for this workflow."
+        type: string
+        default: "3.13"
       tag_name:
         description: "Optional: Explicit tag name for the release (e.g., v1.2.3). If omitted, tag is derived from pyproject.toml"
         required: false
@@ -30,7 +34,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        python-version: [ "3.13" ]
+        python-version: [ "${{ inputs.python_version }}" ]
 
     env:
       GH_REPO_ACCESS_BEE_MASTER: ${{secrets.GH_REPO_ACCESS_BEE_MASTER}}
@@ -68,6 +72,7 @@ jobs:
 
       - name: Install dependencies
         run: |
+          poetry env use python
           poetry install --with dev
 
       - name: Build and publish with Poetry
