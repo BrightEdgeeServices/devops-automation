@@ -4,6 +4,10 @@ name: py-wf-pr-pvt-with_native_docker-def
 on:
   workflow_call:
     inputs:
+      python_version:
+        description: "Python minor version for this workflow."
+        type: string
+        default: "3.13"
       ums-contract-ref:
         description: "Pinned UMS revision for native-auth contract tests; empty skips the extra checkout."
         type: string
@@ -144,11 +148,14 @@ on:
 jobs:
   Pre-Commit:
     uses: BrightEdgeeServices/devops-automation/.github/workflows/py-pc-precom-all-def.yaml@master
+    with:
+      python_version: ${{ inputs.python_version }}
     secrets: inherit
 
   CI:
     uses: BrightEdgeeServices/devops-automation/.github/workflows/py-pc-ci-pvt-with_native_docker-def.yaml@master
     with:
+      python_version: ${{ inputs.python_version }}
       ums-contract-ref: ${{ inputs.ums-contract-ref }}
       fps-contract-ref: ${{ inputs.fps-contract-ref }}
     secrets:

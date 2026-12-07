@@ -5,6 +5,10 @@ name: py-pc-ci-pvt-with_native_docker-def
 on:
   workflow_call:
     inputs:
+      python_version:
+        description: "Python minor version for this workflow."
+        type: string
+        default: "3.13"
       ums-contract-ref:
         description: "Pinned UMS revision for native-auth contract tests; empty skips the extra checkout."
         type: string
@@ -190,7 +194,7 @@ jobs:
       fail-fast: true
       matrix:
         #        python-version: ['3.8', '3.9', '3.10', '3.11']
-        python-version: ["3.13"]
+        python-version: ["${{ inputs.python_version }}"]
         #        os: ['ubuntu-latest', 'windows-latest', 'macos-latest']
         os: ["ubuntu-latest"]
 
@@ -251,12 +255,14 @@ jobs:
 
       - name: Install dependencies
         run: |
+          poetry env use python
           poetry install --with dev
 
       - name: Install FIDE Parser Service contract dependencies
         if: ${{ inputs.fps-contract-ref != '' }}
         working-directory: .ci/fps
         run: |
+          poetry env use python
           poetry install --only main
           fps_test_python="$(poetry env info --executable)"
           {
