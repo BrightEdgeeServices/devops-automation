@@ -24,6 +24,8 @@ on:
         required: true
       AUTHZ_SERVICE_CLIENT_SECRET:
         required: true
+      AUTHZ_SPICEDB_SERVER_PRESHARED_KEY:
+        required: false
       COMMIT_BATCH_SIZE:
         required: true
       COMPOSE_PROJECT_NAME:
@@ -515,6 +517,11 @@ jobs:
       #     "
 
       - name: Run pytest with coverage
+        env:
+          AUTHZ_SPICEDB_SERVER_ENDPOINT: ${{ vars.AUTHZ_SPICEDB_SERVER_ENDPOINT }}
+          AUTHZ_SPICEDB_SERVER_PRESHARED_KEY: ${{ secrets.AUTHZ_SPICEDB_SERVER_PRESHARED_KEY }}
+          AUTHZ_SPICEDB_SERVER_TIMEOUT_SECONDS: ${{ vars.AUTHZ_SPICEDB_SERVER_TIMEOUT_SECONDS }}
+          AUTHZ_SPICEDB_SERVER_TLS_ENABLED: ${{ vars.AUTHZ_SPICEDB_SERVER_TLS_ENABLED }}
         run: |
           mkdir logs
           poetry run pytest --cov=./ --cov-report=xml --maxfail=1 tests/
