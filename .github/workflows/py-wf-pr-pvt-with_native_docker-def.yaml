@@ -39,6 +39,8 @@ on:
         required: true
       AUTHZ_SERVICE_CLIENT_SECRET:
         required: true
+      AUTHZ_SPICEDB_SERVER_PRESHARED_KEY:
+        required: false
       COMMIT_BATCH_SIZE:
         required: true
       COMPOSE_PROJECT_NAME:
@@ -161,6 +163,7 @@ jobs:
     secrets:
       AUTHZ_SERVICE_CLIENT_ID: ${{secrets.AUTHZ_SERVICE_CLIENT_ID }}
       AUTHZ_SERVICE_CLIENT_SECRET: ${{secrets.AUTHZ_SERVICE_CLIENT_SECRET }}
+      AUTHZ_SPICEDB_SERVER_PRESHARED_KEY: ${{ secrets.AUTHZ_SPICEDB_SERVER_PRESHARED_KEY }}
       COMMIT_BATCH_SIZE: ${{secrets.COMMIT_BATCH_SIZE }}
       COMPOSE_PROJECT_NAME: ${{secrets.COMPOSE_PROJECT_NAME }}
       GH_REPO_ACCESS_BEE_MASTER: ${{secrets.GH_REPO_ACCESS_BEE_MASTER }}
