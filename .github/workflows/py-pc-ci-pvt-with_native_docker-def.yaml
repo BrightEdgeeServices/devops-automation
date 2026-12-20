@@ -118,6 +118,10 @@ on:
         required: true
       UMS_MAILER_PASSWORD:
         required: false
+      UMS_MFA_ACTIVE_KEY_ID:
+        required: false
+      UMS_MFA_KEYS:
+        required: false
       OTP_TOKEN_HASH_SECRET:
         required: false
       JWT_SIGNING_KEY_ID:
@@ -184,6 +188,8 @@ jobs:
       UMS_SERVICE_CLIENT_SECRET: ${{secrets.UMS_SERVICE_CLIENT_SECRET }}
       VENV_ENVIRONMENT: ${{secrets.VENV_ENVIRONMENT }}
       UMS_MAILER_PASSWORD: ${{secrets.UMS_MAILER_PASSWORD }}
+      UMS_MFA_ACTIVE_KEY_ID: ${{secrets.UMS_MFA_ACTIVE_KEY_ID }}
+      UMS_MFA_KEYS: ${{secrets.UMS_MFA_KEYS }}
       OTP_TOKEN_HASH_SECRET: ${{secrets.OTP_TOKEN_HASH_SECRET }}
       JWT_SIGNING_KEY_ID: ${{secrets.JWT_SIGNING_KEY_ID }}
       ES_INTERNAL_PRESENCE_TOKEN: ${{secrets.ES_INTERNAL_PRESENCE_TOKEN }}
